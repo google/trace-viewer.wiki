@@ -20,6 +20,16 @@ git push trace-viewer <branch>
 
 Once pushed, if you go to github.com/google/trace-viewer it should present you with a button to send a pull request to the main repo.
 
+You will probably want to disconnect your checkout from gclient at this point so it doesn't do strange things on updating. This is done by editing the .gclient file for your chromium checkout and adding:
+
+```
+ u'custom_deps': {
+      'src/third_party/trace-viewer': None,
+ },
+```
+
+into the solution for chromium.
+
 ## Development
 When working on trace-viewer you'll be using the dev server a lot. This is used
 to both run the tests and to view the example trace files. You can run
