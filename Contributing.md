@@ -4,6 +4,23 @@ We use pull requests to merge patches into trace-viewer. If you'd like to
 contribute, fork the trace-viewer repo, make your changes in a branch and
 send a pull request.
 
+## Contributing from a chromium checkout.
+If you already have chromium checked out you should be able to add your fork'd repo as a remote.
+After hitting the fork button, you can go into src/third_party/trace-viewer and do:
+
+```
+git remote add trace-viewer git@github.com:dj2/trace-viewer  (where dj2 becomes your github username)
+```
+
+Then, you can develop your feature in a branch and do:
+
+```
+git push trace-viewer <branch>
+```
+
+Once pushed, if you go to github.com/google/trace-viewer it should present you with a button to send a pull request to the main repo.
+
+## Development
 When working on trace-viewer you'll be using the dev server a lot. This is used
 to both run the tests and to view the example trace files. You can run
 the dev server by doing:
@@ -43,7 +60,7 @@ and reload the trace_viewer.html page.  It isn't possible to capture a new trace
 example file as `chrome://tracing` has to be built directly into chrome to
 have the needed access.
 
-## Updating Chromium's about:tracing=
+## Updating Chromium's about:tracing
 To get your change to appear in Chrome's about:tracing, commit to trace-viewer.
 Make a note of the svn revision you landed. Then find the git revision by
 rebasing third_party/trace-viewer to origin/master and finding the corresponding
