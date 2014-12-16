@@ -28,3 +28,6 @@ If you want to do more than just fetch-and-view a trace, you can drop to a sligh
     m.importTraces([trace1, trace2, ....]);
     var v = new tracing.TimelineView();
     v.model = m;
+
+# Customizing
+For more information on how to customize and extend trace viewer, see [ExtendingAndCustomizing](ExtendingAndCustomizing)
