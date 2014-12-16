@@ -17,9 +17,9 @@ In Chrome, some of our traces have a complex and massive JSON dump from our grap
 interpreted exactly the right way, let us reconstruct a view of the page just from the trace. To enable this and other similar use cases, we distinguish between the core of tracing, the `trace_viewer/tracing/` folder, and addons, the items in `trace_viewer/cc` and other similar directories.
 
 There are two extension points that make this possible:
-# We allow subtypes to be registered for ObjectSnapshots and ObjectInstances. This way you can build up a domain-specific model of the trace instead of having to parse the trace yourself after the fact. See `cc/layer_tree_host_impl.html` for an example.
+- We allow subtypes to be registered for ObjectSnapshots and ObjectInstances. This way you can build up a domain-specific model of the trace instead of having to parse the trace yourself after the fact. See `cc/layer_tree_host_impl.html` for an example.
 
-# We allow custom viewer objects to be registered for Snapshots and Instances. When a user clicks on one, we look for a viewer and use that object instead. See `cc/layer_tree_host_impl_view.html` as an example.
+- We allow custom viewer objects to be registered for Snapshots and Instances. When a user clicks on one, we look for a viewer and use that object instead. See `cc/layer_tree_host_impl_view.html` as an example.
 
 
 # Slice Views
