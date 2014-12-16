@@ -1,7 +1,7 @@
 Though there are some concepts hold the same across all trace formats we've encountered, there are an always plenty of domain-specific details to a given expertise area that defy standard treatment. We have tried to give trace-viewer enough extension points so that it can be useful up front for basic stuff, but then extended over time with more domain-specific pieces. There are three major areas designed for extension:
-1) Importers
-2) Model objects
-3) Analysis views
+1.  Importers
+2.  Model objects
+3.  Analysis views
 
 # Importers
 TraceViewer is not tied to one specific trace file format: everyone has their own ideal way for getting performance data, storing it, and eventually getting it into the HTML file for viewing. And, since trace-viewer tries to be able to view traces from multiple systems all together, it may not even be possible to get traces into a single file format. Thats fine, as we see it.
