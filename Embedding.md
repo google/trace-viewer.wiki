@@ -11,8 +11,25 @@ with open('my_trace.html', 'w') as new_file:
 
 This will produce a standalone trace viewer with my_trace packed inside.
 
-Embedding trace-viewer as your own polymer component is WIP. It'll happen soon.
+## Embedding Trace Viewer: Easy Way
+Running `$TRACE_VIEWER/generate_trace_viewer` will create `bin/trace_viewer.html`. That file has all the js, css and html-templates that you need for a standalone trace viewer instance.
 
-## Embedding Trace Viewer
-We are working on making trace-viewer an embeddable polymer component. It's not
-quite there yet.
+In your code, `<link rel="import" href="trace_viewer.html">`. Then, if you just want to view a file and move on with life, do this:
+
+    var viewer = new TraceViewer('some_url_to_a_file_to_view');
+    document.body.appendChild(viewer);
+
+Internally, the TraceViewer class will XHR to the provided URL, fetch it, and then create a viewer for it.
+
+## Getting fancy
+If you want to do more than just fetch-and-view a trace, trace-viewer has a lot of easy extension points for you to have fun with.
+
+TraceViewer is just a blob of glue code that does an XHR, then creates a TraceModel object from the fetched data, and then displays that model using a TimelineView. You can use TraceModel and TimelineView directly:
+
+    var m = new TimelineModel();
+    m.importTraces([trace1, trace2, ....]);
+    var v = new TimelineView();
+    v.model = m;
+
+This raises one of the first useful extension points for tracing: trace importers. TraceViewer is not tied to one specific trace file format: everyone has their own ideal way for getting performance data. If you have your own format and you want trace_viewer to import it, then we welcome pull requests. Just make a new importer that derive from tracing/importer/importer.html and then add an import of that new file to default_importers.html.
+
