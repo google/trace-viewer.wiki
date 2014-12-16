@@ -28,10 +28,3 @@ If you want to do more than just fetch-and-view a trace, you can drop to a sligh
     m.importTraces([trace1, trace2, ....]);
     var v = new tracing.TimelineView();
     v.model = m;
-
-# Extending the viewer to suit your needs
-
-Trace viewer has a bunch of extension points when you're viewing domain-specific data...
-
-## Importers
-One of the most useful extension points for tracing: trace importers. TraceViewer is not tied to one specific trace file format: everyone has their own ideal way for getting performance data. If you have your own format and you want trace_viewer to import it, then we welcome pull requests. Just make a new importer that derive from tracing/importer/importer.html and then add an import of that new file to default_importers.html.
