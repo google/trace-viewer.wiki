@@ -12,7 +12,7 @@ with open('my_trace.html', 'w') as new_file:
 This will produce a standalone trace viewer with my_trace packed inside.
 
 ## Embedding Trace Viewer: Easy Way
-Running `$TRACE_VIEWER/generate_trace_viewer` will create `bin/trace_viewer.html`. That file has all the js, css and html-templates that you need for a standalone trace viewer instance.
+Running `$TRACE_VIEWER/vulcanize_trace_viewer` will create `bin/trace_viewer.html`. That file has all the js, css and html-templates that you need for a standalone trace viewer instance.
 
 In your code, `<link rel="import" href="trace_viewer.html">`. Then, if you just want to view a file and move on with life, do this:
 
