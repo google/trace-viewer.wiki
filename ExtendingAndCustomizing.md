@@ -2,6 +2,8 @@ Though there are some concepts hold the same across all trace formats we've enco
 
 While this is WIP, in trace-viewer, we distinguish between "core" pieces, which are domain-neutral and belong in `trace_viewer/tracing` and domain-specific pieces, which we are trying to move to `trace_viewer/extras`. As such, core/ has a variety of extension points that then extras/ pulls in.
 
+*WIP*: The `extras/` folder is a work in progress. Patches welcome to move non-core pieces out from trace_viewer into extras.
+
 # Importers
 TraceViewer is not tied to one specific trace file format: everyone has their own ideal way for getting performance data, storing it, and eventually getting it into the HTML file for viewing. And, since trace-viewer tries to be able to view traces from multiple systems all together, it may not even be possible to get traces into a single file format. Thats fine, as we see it.
 
