@@ -24,7 +24,7 @@ Internally, the TraceViewer class will XHR to the provided URL, fetch it, and th
 # Using TraceModel
 If you want to do more than just fetch-and-view a trace from a URL, then you want to use the TraceModel object directly:
 
-    var m = new tv.core.TraceModel();
+    var m = new tv.c.TraceModel();
     m.importTraces([trace1, trace2, ....]);
     var v = new tv.TraceViewer();
     v.model = m;
