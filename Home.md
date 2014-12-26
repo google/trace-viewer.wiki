@@ -9,6 +9,7 @@ Making Traces
  * [py-trace-event](https://github.com/natduca/py_trace_event) for generating traces from python
  * [Chrome's trace_event.h](http://src.chromium.org/chrome/trunk/src/base/debug/trace_event.h) if you're in Chrome's ecosystem
 
+Note: trace-viewer supports custom trace file formats. Just [[add an importer|ExtendingAndCustomizing]] to trace viewer for your favorite file format.
 
 Contributing New Stuff
 ======================
