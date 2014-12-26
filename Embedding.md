@@ -16,7 +16,7 @@ Running `$TRACE_VIEWER/vulcanize_trace_viewer` will create `bin/trace_viewer_ful
 
 In your code, `<link rel="import" href="trace_viewer.html">`. Then, if you just want to view a file and move on with life, do this:
 
-    var viewer = new tracing.TraceViewer('some_url_to_a_file_to_view');
+    var viewer = new tv.TraceViewer('some_url_to_a_file_to_view');
     document.body.appendChild(viewer);
 
 Internally, the TraceViewer class will XHR to the provided URL, fetch it, and then create a viewer for it.
@@ -24,9 +24,9 @@ Internally, the TraceViewer class will XHR to the provided URL, fetch it, and th
 # Using TraceModel
 If you want to do more than just fetch-and-view a trace from a URL, then you want to use the TraceModel object directly:
 
-    var m = new tracing.TraceModel();
+    var m = new tv.core.TraceModel();
     m.importTraces([trace1, trace2, ....]);
-    var v = new tracing.TraceView();
+    var v = new tv.TraceViewer();
     v.model = m;
 
 Model has a variety of import options, from synchronous import to importWithProgressDialog. And, it
