@@ -2,11 +2,7 @@ Using Trace Viewer Casually
 ==================================
  * [[Embedding]] the trace-viewer in your own app.
  * How to [[extend and customize|ExtendingAndCustomizing]] the trace-viewer to suit your domain
-
-Format information
-==================
  * [Trace Event Format](https://docs.google.com/document/d/1CvAClvFfyA5R-PhYUmn5OOQtYMH4h6I0nSsKchNAySU/edit?usp=sharing)
- * Linux kernel traces
 
 Contributing New Stuff
 ======================
