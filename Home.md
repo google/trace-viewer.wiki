@@ -2,7 +2,9 @@ Using Trace Viewer Casually
 ==================================
  * [[Embedding]] the trace-viewer in your own app.
  * How to [[extend and customize|ExtendingAndCustomizing]] the trace-viewer to suit your domain
- * [Trace Event Format](https://docs.google.com/document/d/1CvAClvFfyA5R-PhYUmn5OOQtYMH4h6I0nSsKchNAySU/edit?usp=sharing)
+ * [Trace Event Format](https://docs.google.com/document/d/1CvAClvFfyA5R-PhYUmn5OOQtYMH4h6I0nSsKchNAySU/edit?usp=sharing) if you want to generate traces yourself
+ * [py-trace-event](https://github.com/natduca/py_trace_event) for generating traces from python
+ * [Chrome's trace_event.h](http://src.chromium.org/chrome/trunk/src/base/debug/trace_event.h) if you're in Chrome's ecosystem
 
 Contributing New Stuff
 ======================
