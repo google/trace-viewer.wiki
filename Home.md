@@ -1,7 +1,7 @@
 Using Trace Viewer Casually
 ==================================
  * [[Embedding]] the trace-viewer in your own app.
- * How to [[ExtendingAndCustomizing]](extend and customize) the trace-viewer to suit your domain
+ * How to [[extend and customize|ExtendingAndCustomizing]] the trace-viewer to suit your domain
 
 Format information
 ==================
