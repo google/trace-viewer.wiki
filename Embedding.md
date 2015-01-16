@@ -14,7 +14,7 @@ This will produce a standalone trace viewer with my_trace packed inside.
 # Embedding the Easy Way
 Running `$TRACE_VIEWER/vulcanize_trace_viewer` will create `bin/trace_viewer_full.html`. That file has all the js, css and html-templates that you need for a standalone trace viewer instance.
 
-In your code, `<link rel="import" href="trace_viewer.html">`. Then, if you just want to view a file and move on with life, do this:
+In your code, `<link rel="import" href="trace_viewer_full.html">`. Then, if you just want to view a file and move on with life, do this:
 
     var viewer = new tv.TraceViewer('some_url_to_a_file_to_view');
     document.body.appendChild(viewer);
