@@ -39,3 +39,6 @@ vulcanize or trace2html will show the current set of configs we support, which m
 
 # Customizing
 For more information on how to customize and extend trace viewer, see [ExtendingAndCustomizing](ExtendingAndCustomizing)
+
+# Example
+See bin/index.html for an example of using the embedding system.
