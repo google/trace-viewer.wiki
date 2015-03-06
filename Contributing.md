@@ -1,34 +1,48 @@
 # Contributing to trace-viewer
 
-We use pull requests to merge patches into trace-viewer. If you'd like to
-contribute, fork the trace-viewer repo, make your changes in a branch and
-send a pull request.
+We use Rietveld to review patches to trace-viewer. We tried using Pull Requests
+but found the functionality provided by Rietveld to better suite our needs.
 
-## Contributing from a chromium checkout.
-If you already have chromium checked out you should be able to add your fork'd repo as a remote.
-After hitting the fork button, you can go into src/third_party/trace-viewer and do:
+You will need [depot_tools](http://www.chromium.org/developers/how-tos/install-depot-tools) in order to contribute to trace-viewer.
 
-```
-git remote add trace-viewer git@github.com:dj2/trace-viewer  (where dj2 becomes your github username)
-```
-
-Then, you can develop your feature in a branch and do:
+## Contributing.
+Start by checking out the trace-viewer repo.
 
 ```
-git push trace-viewer <branch>
+git clone https://github.com/google/trace-viewer
 ```
 
-Once pushed, if you go to github.com/google/trace-viewer it should present you with a button to send a pull request to the main repo.
-
-You will probably want to disconnect your checkout from gclient at this point so it doesn't do strange things on updating. This is done by editing the .gclient file for your chromium checkout and adding:
+You can then create a local branch, make and commit your changes.
 
 ```
- u'custom_deps': {
-      'src/third_party/trace-viewer': None,
- },
+cd trace-viewer
+git checkout -b foo
+... edit files ...
+git commit -a -m "New Files"
 ```
 
-into the solution for chromium.
+Once you're ready for a review do:
+
+```
+git cl upload
+```
+
+Once uploaded you can view the CL in Rietveld and request a review by clicking on the 'publish & mail' link.
+
+If you get review feedback, edit and commit locally and then do another upload with the new files. Before you commit you'll want to sync to the tip-of-tree. You can either merge or rebase, it's up to you.
+
+Then, submit your changes.
+
+```
+git cl land
+```
+
+Once everything is landed, you can cleanup your branch.
+
+```
+git checkout master
+git branch -D foo
+```
 
 ## Development
 When working on trace-viewer you'll be using the dev server a lot. This is used
