@@ -1,6 +1,6 @@
 # Contributing to trace-viewer
 
-*Please note*: We use Rietveld to review patches to trace-viewer. We tried using Pull Requests
+**Please note**: We use Rietveld to review patches to trace-viewer. We tried using Pull Requests
 but found the functionality provided by Rietveld to better suite our needs.
 
 You will need [depot_tools](http://www.chromium.org/developers/how-tos/install-depot-tools) in order to contribute to trace-viewer.
