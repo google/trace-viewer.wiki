@@ -43,6 +43,10 @@ The current tests follow the convention that if the test is there just to draw
 things, to name them with a prefix of instantiate. So, `instantiate`,
 `instantiate_multiRow`, etc.
 
+## Chai
+
+Trace viewer is in the process of switching over to [Chai](http://chaijs.com) for assertions. We are using Chai's [TDD `assert` style](http://chaijs.com/api/assert/) which is similar in philosophy to TVCM assertions but provides a different API.
+
 ## Execution
 
 ### Running all tests
