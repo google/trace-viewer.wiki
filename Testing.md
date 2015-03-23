@@ -47,7 +47,7 @@ things, to name them with a prefix of instantiate. So, `instantiate`,
 
 Trace viewer is in the process of switching over to [Chai](http://chaijs.com) for assertions. We are using Chai's [TDD `assert` style](http://chaijs.com/api/assert/) which is similar in philosophy to TVCM assertions but provides a different API.
 
-New tests should use Chai by using the `assert` variable: this is already globally bound as `var assert = Chai.assert`. [We are working on converting existing tests in this way.](https://github.com/google/trace-viewer/issues/609)
+Chai asserts are now enabled globally, so that when you type `assert` inside of a test you are actually using Chai's assert. [We are working on converting existing tests in this way.](https://github.com/google/trace-viewer/issues/609)
 
 ## Execution
 
