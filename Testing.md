@@ -60,13 +60,13 @@ localhost:8003/tests.html
 ### Running an individual test suite (such as `ui/foo_test.js`)
 
 ```
-localhost:8003/test.html?testSuiteName=ui.foo
+localhost:8003/tests.html?testSuiteName=ui.foo
 ```
 
 ### Running tests named blah
 
 ```
-localhost:8003/test.html?testFilterString=blah
+localhost:8003/tests.html?testFilterString=blah
 ```
 
 ## Options
