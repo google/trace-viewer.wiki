@@ -44,6 +44,22 @@ git checkout master
 git branch -D foo
 ```
 
+### Contributing from a Chromium checkout
+
+If you already have Trace Viewer checked out as part of a Chromium checkout and want to edit it in place (instead of having a separate clone of the repository), you will probably want to disconnect it from gclient at this point so that it doesn't do strange things on updating. This is done by editing the .gclient file for your Chromium checkout and adding the following lines:
+
+```
+'custom_deps': {
+     'src/third_party/trace-viewer': None,
+},
+```
+
+In order to be able to land patches, you will most likely need to update the <tt>origin</tt> remote in your Trace Viewer checkout to point directly to this GitHub repository. You can do this by executing the following command inside the Trace Viewer folder (third_party/trace-viewer):
+
+```
+git remote set-url origin git@github.com:google/trace-viewer
+```
+
 ## Development
 When working on trace-viewer you'll be using the dev server a lot. This is used
 to both run the tests and to view the example trace files. You can run
