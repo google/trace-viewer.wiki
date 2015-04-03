@@ -1,7 +1,7 @@
 # Contributing to trace-viewer
 
 **Please note**: We use Rietveld to review patches to trace-viewer. We tried using Pull Requests
-but found the functionality provided by Rietveld to better suite our needs.
+but found the functionality provided by Rietveld to better suit our needs.
 
 You will need [depot_tools](http://www.chromium.org/developers/how-tos/install-depot-tools) in order to contribute to trace-viewer.
 
@@ -73,7 +73,7 @@ You can now run a tracing example page by going to
 http://localhost:8003/examples/trace_viewer.html ... this will show any file in
 the ./test_data/.
 
-Trace viewer is heavily unit tests. You can run any of the tests by browsing to http://localhost:8003/.
+Trace viewer is heavily unit tested. You can run any of the tests by browsing to http://localhost:8003/.
 
 ## Legal
 If you're new to the chromium-family of projects, you will also need to sign the
