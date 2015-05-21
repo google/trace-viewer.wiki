@@ -16,7 +16,7 @@ You can then create a local branch, make and commit your changes.
 
 ```
 cd trace-viewer
-git checkout -b foo
+git checkout -t -b foo origin/master
 ... edit files ...
 git commit -a -m "New Files"
 ```
