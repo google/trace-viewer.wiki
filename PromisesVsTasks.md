@@ -8,7 +8,7 @@ Since both tasks and promises allow chaining operations it's easy to confuse the
 
 ## Semantic differences
 
-A first important difference is that tasks cannot be used with asynchronous operations. In a Promise, you can chain an asynchronous operation by passing to `then()` a function returning a `Promise`. If you pass such a function to a task's `after()` then the subsequent task will execute before the promise is resolved.
+A first important difference is that tasks cannot be used with asynchronous operations. In a `Promise`, you can chain an asynchronous operation by passing to `then()` a function returning a `Promise`. If you pass such a function to a task's `after()` then the subsequent task will execute before the promise is resolved.
 
 Another difference is that it's possible to run a task in a synchronous way, that is, calling `run()` on a task will return to the caller only when the first task in the chain is completed, which is made possible by the fact that operations are synchronous. On the other hand, a Promise is produced by a function that returns immediately and eventually calls the `fulfill` or `reject` method.
 
