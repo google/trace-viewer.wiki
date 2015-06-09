@@ -8,17 +8,17 @@ Since both tasks and promises allow chaining operations it's easy to confuse the
 
 ## Semantic differences
 
-A first important difference is that tasks cannot be used with asynchronous operations. In a `Promise`, you can chain an asynchronous operation by passing to `then()` a function returning a `Promise`. If you pass such a function to a task's `after()` then the subsequent task will execute before the promise is resolved.
+A first important difference is that tasks cannot be used with asynchronous operations. In a `Promise`, you can chain an asynchronous operation by calling `then(functionReturningAPromise)`. On the other hand, if you create a task from `functionReturningAPromise` and call `after()` on it, then the subsequent task will execute before the promise is resolved.
 
-Another difference is that it's possible to run a task in a synchronous way, that is, calling `run()` on a task will return to the caller only when the first task in the chain is completed, which is made possible by the fact that operations are synchronous. On the other hand, a Promise is produced by a function that returns immediately and eventually calls the `fulfill` or `reject` method.
+Another difference is that it's possible to run a task in a synchronous way. Calling `run()` on a task will block until the first task in the chain is completed. This is made possible by the fact that all operations in the task queue are synchronous. Compare this to `Promise` which doesn't have a `run` method and for which execution is scheduled as soon as the promise is created. Creating a promise is typically a lightweight operation that returns immediately.
 
 Finally, where tasks allow a queue of dependent operations, promises are more flexible and allow creating a more complex dependency graph between operations via `then()`, `Promise.all()` and `Promise.race()`.
 
 ## Differences in API
 
-Chaining operations is handled slightly differently:
+Chaining operations is handled slightly differently. Compare
 `  taskA.after(taskB.after(taskC));`
-compared to:
+to
 `  promiseA.then(functionReturningPromiseB).then(functionReturningPromiseC);`
 
 In addition to `after()`, tasks expose the method `subtask()` that makes it possible to insert tasks in the execution chain, even as the operations in the chain are being executed. Promises do not directly support this feature.
