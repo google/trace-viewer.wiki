@@ -23,11 +23,11 @@ Chaining operations is handled slightly differently. Compare:
 
 In addition to `after()`, tasks expose the method `subtask()` that makes it possible to insert tasks in the execution chain, even as the operations in the chain are being executed. Promises do not directly support this feature.
 
-The most important difference lies in the way tasks and promises are executed. When calling `run()` on a task, the first task is executed synchronously following which the control is given back to the caller. The caller then has the option to run the next task or yield. A promise, on the other hand, is scheduled for execution as soon as it is created and the caller must use `then()` to be notified of the operation's completion.
+Tasks have a `run()` method to synchronously execute the next operation in the queue. Promises has no such thing, and getting control back once a promise has executed requires the use of `then()`.
 
-`Task.RunWhenIdle` is another API call that is not available on promises. It will consume the task queue asynchronously in a gradual way, tying task execution to `requestAnimationFrame` in a way that makes sure not to bust the time budget for a frame. Given its asynchronous nature `RunWhenIdle` returns a `Promise`.
+`Task.RunWhenIdle` is another API call that is not available on promises. It schedule the task queue to be gradually consumed, tying task execution to `requestAnimationFrame` in a way that makes sure not to bust the time budget for a frame. Given its asynchronous nature `RunWhenIdle` returns a `Promise`.
 
-There are a number of other small API difference which are not as important as the ones above.
+Note that there are a number of other minor API differences that are omitted here.
 
 ## What should you use?
 
