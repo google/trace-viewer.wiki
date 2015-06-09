@@ -17,8 +17,11 @@ Finally, where tasks allow a queue of dependent operations, promises are more fl
 ## Differences in API
 
 Chaining operations is handled slightly differently. Compare
+
     taskA.after(taskB.after(taskC));
+
 to
+
     promiseA.then(functionReturningPromiseB).then(functionReturningPromiseC);
 
 In addition to `after()`, tasks expose the method `subtask()` that makes it possible to insert tasks in the execution chain, even as the operations in the chain are being executed. Promises do not directly support this feature.
