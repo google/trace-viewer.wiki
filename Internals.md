@@ -13,7 +13,7 @@ encounter them, they exist purely for legacy reasons.
 ## Tests
 
  * See unittest.html -- mostly compatible with closure tests
- * See [Testing] for more information
+ * See [[Testing]] for more information
 
 ## Components
 
@@ -27,12 +27,12 @@ binding.
 
  * *Importers:* load files, produce a model
  * *Model:* stateless, just the data that came from different trace formats
- * *!TimelineTrackView:* shows the data in gantt-chart form
- * *!Tracks:* visualize a particular part of the model
+ * *TimelineTrackView:* shows the data in gantt-chart form
+ * *Tracks:* visualize a particular part of the model
  * *Selection:* a vector of things in the tracks that the user has selected (counter samples, slices)
  * *Analysis:* provides summary of selection
- * *!TimelineView:* glues everything together
- * *!ProfilingView:* chrome-specific UI and glue
+ * *TimelineView:* glues everything together
+ * *ProfilingView:* chrome-specific UI and glue
 
 ## Importer notes
 
@@ -42,17 +42,16 @@ binding.
 
  * The most important concept in the model is a slice. A slice is a range of time, and some metadata about that range, e.g. title, arguments, etc.
  * Model has
- ** Processes
- *** Counters
- **** Counter samples (at ts=0.2s, we had 10mb allocated and 3mb free)
- *** Threads
- **** Slices (the FFT::compute function ran from 0.7s to 0.9s)
- **** !AsyncSlices (at 0.2s we started a file read in the background and it finished at 0.5s)
- **** !CpuSlices (at ts=0.2s we were running on cpu2)
- *** CPUs
- **** Slices (at ts=0.2 to 0.4 we were running "top")
- **** Counters (the clock frequency was 1.2ghz at ts=0.1s)
- * We want to keep the model as-free of backpointers as possible. So, slices don’t know their parent thread, for example. This helps toJSON-conversion, but is good for memory as well.
+     * Processes
+         * Counters
+             * Counter samples (at ts=0.2s, we had 10mb allocated and 3mb free)
+         * Threads
+             * Slices (the FFT::compute function ran from 0.7s to 0.9s)
+             * AsyncSlices (at 0.2s we started a file read in the background and it finished at 0.5s)
+             * CpuSlices (at ts=0.2s we were running on cpu2)
+         * CPUs
+             * Slices (at ts=0.2 to 0.4 we were running "top")
+             * Counters (the clock frequency was 1.2ghz at ts=0.1s)
 
 ## Slice
 A slice is something which consumes time synchronously on a CPU or a thread. The
@@ -88,43 +87,43 @@ subrow 1:     [  a     ]   [    c   ]
 subrow 2:     [ b ]
 ```
 
- * The !SliceTrack is built around the idea of visualizing a single subrow. So when you see a thread like thread 7, you’re really looking at 2 !SliceTracks, each of which has its own subrow.
+ * The SliceTrack is built around the idea of visualizing a single subrow. So when you see a thread like thread 7, you’re really looking at 2 !SliceTracks, each of which has its own subrow.
 
  * We have two slice group types:
- ** !SliceGroup, for nested data. Used for threads.
- *** e.g.  like ( (0,2), (0.1,0.3) )
- *** We convert the slices into subrows based on containment.
- *** b is considered contained by a if b.start >= a.start && b.end <= a.end
- ** !AsyncSliceGroup, for overlapping data. Used for async operations.
- *** e.g. ( (0, 2), (1, 3) )
- *** We convert the slices into subrows by greedily packing them into rows, adding rows as needed when there’s no room on an existing subrow
+     * SliceGroup, for nested data. Used for threads.
+         * e.g.  like ( (0,2), (0.1,0.3) )
+         * We convert the slices into subrows based on containment.
+         * b is considered contained by a if b.start >= a.start && b.end <= a.end
+     * AsyncSliceGroup, for overlapping data. Used for async operations.
+         * e.g. ( (0, 2), (1, 3) )
+         * We convert the slices into subrows by greedily packing them into rows, adding rows as needed when there’s no room on an existing subrow
 
 ## Timeline notes
 
  * Timeline is just an array of tracks. A track is one of the rows in the UI. A single thread of data may turn into 5+ tracks, one track for each row of squares.
- * The core of the Timeline is !Slice
- * Panning/zooming state is on the !TimelineViewport, as is the grid and user defined markers
+ * The core of the Timeline is Slice
+ * Panning/zooming state is on the TimelineViewport, as is the grid and user defined markers
 
 ## Tracks
-### there are three broad types of tracks ==
+### there are three broad types of tracks
 
  * Building blocks
- ** *Container track*
- *** A track that is itself made up of more tracks. Just a div plus logic to delegate overall track interface calls down to its children.
- ** *!CanvasBasedTrack*
- *** A track that renders its content using HTML5 canvas
+     * *Container track*
+         * A track that is itself made up of more tracks. Just a div plus logic to delegate overall track interface calls down to its children.
+     * *CanvasBasedTrack*
+         * A track that renders its content using HTML5 canvas
  * Visualizations
- ** *!SliceTrack:* visualizes an array of non-overlapping monotonically-increasing slices. Has some simple but critical logic to efficiently render even with thousands (or more) slices by merging small slices together when they really close together.
- ** *!CounterTrack:* visualizes an array of samples values over time. Has support for stacked area charts. Tries to merge samples together when they are not perceptually significant to reduce canvas drawing overhead.
- ** *Model tracks:* e.g. !ThreadTrack
- *** Derives from a container track, takes a timeline model object, e.g. a thread, and creates the appropriate child tracks that visualize that thread
+     * *SliceTrack:* visualizes an array of non-overlapping monotonically-increasing slices. Has some simple but critical logic to efficiently render even with thousands (or more) slices by merging small slices together when they really close together.
+     * *CounterTrack:* visualizes an array of samples values over time. Has support for stacked area charts. Tries to merge samples together when they are not perceptually significant to reduce canvas drawing overhead.
+     * *Model tracks:* e.g. ThreadTrack
+         * Derives from a container track, takes a timeline model object, e.g. a thread, and creates the appropriate child tracks that visualize that thread
 
 ## Selection notes
 
  * When you drag to select, that creates a selection object by asking every track to append things that intersect the dragged-box to the selection
  * A selection object is an array of hits.
  * A hit is the pairing of the track-level entity that was selected with the model-level entity that that visual thing represents.
-  * Eg a thread has a bunch of slices in it. That gets turned into a bunch of subrows that we then turn into !SliceTracks. When you click on a slice in a thread in the UI, the hit is {slice: <the slice you clicked>, thread: <the thread it came from>}.
+ * Eg a thread has a bunch of slices in it. That gets turned into a bunch of subrows that we then turn into !SliceTracks. When you click on a slice in a thread in the UI, the hit is {slice: <the slice you clicked>, thread: <the thread it came from>}.
  * The hit concept exists partly because slices can’t know their parent (see model section for why). Yet, analysis code want to know parentage in order to do things like group-by-thread.
 
 ## Analysis code
