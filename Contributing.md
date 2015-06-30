@@ -66,12 +66,12 @@ to both run the tests and to view the example trace files. You can run
 the dev server by doing:
 
 ```
-./run_dev_server.py
+./tracing/run_dev_server.py
 ```
 
 You can now run a tracing example page by going to
 http://localhost:8003/examples/trace_viewer.html ... this will show any file in
-the ./test_data/.
+the ./tracing/test_data/.
 
 Trace viewer is heavily unit tested. You can run any of the tests by browsing to http://localhost:8003/.
 
@@ -91,7 +91,7 @@ name and contact info to the Chromium AUTHORS file.
 The  `examples/trace_viewer.html` is a standalone Web page simulating
 the `about:tracing` page with canned tracing data.
 
-If you run the `run_dev_server.py` script in the root directory
+If you run the `tracing/run_dev_server.py` script in the root directory
 then navigate to `localhost:8003/examples/trace_viewer.html` you should be
 able to see an example trace.
 
@@ -133,5 +133,5 @@ for the edit. If you are a Chromium committer, feel free to TBR this.
 
 ## Some notes
 
-  * Testing full files against importer changes: put a file into test_data/,
-then edit and run src/interactive_tests.html.
+  * Testing full files against importer changes: put a file into tracing/test_data/,
+then edit and run /interactive_tests.html.
