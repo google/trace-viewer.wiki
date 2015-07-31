@@ -1,3 +1,5 @@
+**This is out of date. @zeptonaut is working on an updated version of this doc.**
+
 # How to write trace viewer components
 
 Trace viewer is based on HTML imports and Polymer, but has some baggage from
